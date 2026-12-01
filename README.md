@@ -4,7 +4,7 @@
 >
 > *One group chat. @ anyone to assign work. Your AI team, running locally.*
 
-![平台](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue) ![Python](https://img.shields.io/badge/engine-Python-3776AB) ![数据](https://img.shields.io/badge/data-100%25%20本地存储-green) ![测试](https://img.shields.io/badge/tests-197%20passed-brightgreen)
+![平台](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue) ![Python](https://img.shields.io/badge/engine-Python-3776AB) ![数据](https://img.shields.io/badge/data-100%25%20本地存储-green) ![测试](https://img.shields.io/badge/tests-199%20passed-brightgreen)
 
 ---
 
@@ -73,7 +73,7 @@ flowchart TD
 3. **组织**——“老板模式”工作单成型：方案锚定、开题讨论、任务卡、交付物、审核组、终审、结项结论——一支团队该有的流程，一样不少。
 4. **产品化**——QQ 式会话列表与私聊、澎湃质感 UI 与主题色、开机式启动动效、**手机连接码**把配对门槛打到一行粘贴、文件上传、运行中插话。
 5. **整合**——针对“各自做完怎么拼”的终极问题：**接口契约前置 + 冲突扫描 + 自动整合验收卡**，不兼容清单直接呈到终审面前。
-6. **质量**——**197 项自动化测试**常绿：108 项功能回归 + 20 项全栈模拟（含模拟手机远程连接）+ 43 项对抗性安全探针 + 10 项模型桥接 + 4 项群聊端到端 + 12 项诊断与错误反馈。
+6. **质量**——**199 项自动化测试**常绿：108 项功能回归 + 20 项全栈模拟（含模拟手机远程连接）+ 43 项对抗性安全探针 + 10 项模型桥接 + 4 项群聊端到端 + 13 项诊断与错误反馈（含缓存与网卡过滤）。
 
 ## 快速开始（Windows）
 
@@ -108,6 +108,13 @@ flowchart TD
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) —— 防御什么、明确不防御什么
 
 Release 附件提供 SHA-256 摘要；下载后请核对 `SHA256SUMS.txt`（验证命令见 [NETWORK.md](docs/NETWORK.md) 或 Release 说明）。
+
+## v1.0.7 更新
+
+- 修复「消息看起来被吞」：API 与前端请求均禁用缓存，每次运行结束重新拉取最新历史，避免 SSE 丢事件后不显示。
+- 保存模型配置后明确提示「旧消息不会自动回复，请发新消息测试」。
+- 过滤 `198.18.*` 虚拟网卡，手机连接码不再选到无法访问的地址。
+- 全套 199 项自动化测试通过，发布产物额外通过 6 项冒烟验证。
 
 ## v1.0.6 更新
 
